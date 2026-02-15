@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Peaceful Chat</title>
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(to top, #0f2027, #203a43, #2c5364);
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+/* Stars */
+body::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: transparent;
+    background-image: radial-gradient(white 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: moveStars 60s linear infinite;
+    opacity: 0.3;
+}
+
+@keyframes moveStars {
+    from { transform: translateY(0); }
+    to { transform: translateY(-500px); }
+}
+
+/* Chat Container */
+.chat-box {
+    position: relative;
+    width: 400px;
+    margin: 100px auto;
+    padding: 20px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 0 30px rgba(255,255,255,0.2);
+    text-align: center;
+}
+
+input {
+    width: 80%;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+}
+
+button {
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: none;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+.messages {
+    height: 150px;
+    overflow-y: auto;
+    margin-bottom: 10px;
+    text-align: left;
+}
+
+.message {
+    margin: 5px 0;
+}
+</style>
+</head>
+<body>
+
+<div class="chat-box">
+    <h2 id="username"></h2>
+    <div class="messages" id="messages"></div>
+    <input type="text" id="messageInput" placeholder="Type something peaceful...">
+    <br>
+    <button onclick="sendMessage()">Send</button>
+    <br>
+    <button onclick="endChat()">End Chat 🌙</button>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const name = params.get("name");
+document.getElementById("username").innerText = "Chatting with " + name;
+
+function sendMessage() {
+    const input = document.getElementById("messageInput");
+    const msg = input.value;
+    if(msg.trim() === "") return;
+
+    const messageDiv = document.createElement("div");
+    messageDiv.classList.add("message");
+    messageDiv.innerText = "You: " + msg;
+    document.getElementById("messages").appendChild(messageDiv);
+
+    input.value = "";
+}
+
+function endChat() {
+    let points = parseInt(localStorage.getItem("rewardPoints")) || 0;
+    points += 10;
+    localStorage.setItem("rewardPoints", points);
+
+    alert("🌟 You earned 10 relaxation points!");
+    window.location.href = "users.html";
+}
+</script>
+
+</body>
+</html>

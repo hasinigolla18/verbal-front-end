@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Relaxation Space</title>
+<link rel="stylesheet" href="users.css">
+</head>
+<body>
+
+<!-- Reward Points -->
+<div class="points-display">
+    🌟 Relaxation Points: <span id="points"></span>
+</div>
+
+<!-- Redeem Button -->
+<a href="redeem.html" class="redeem-btn">🎁 Redeem Rewards</a>
+
+<!-- Floating Users Space -->
+<div class="space" id="space"></div>
+
+<script>
+
+/* ===============================
+   SHOW REWARD POINTS
+================================ */
+const rewardPoints = parseInt(localStorage.getItem("rewardPoints")) || 0;
+document.getElementById("points").innerText = rewardPoints;
+
+
+/* ===============================
+   GET SIGNED UP USERS
+================================ */
+const users = JSON.parse(localStorage.getItem("users")) || [];
+
+const space = document.getElementById("space");
+
+const colors = [
+    "#6a00ff",
+    "#00bfff",
+    "#ff00cc",
+    "#00ff99",
+    "#ff8800",
+    "#ff4444",
+    "#00ffff",
+    "#ffaa00",
+    "#aaff00",
+    "#ff66ff"
+];
+
+
+/* ===============================
+   IF NO USERS
+================================ */
+if(users.length === 0){
+    const msg = document.createElement("h2");
+    msg.innerText = "No users signed up yet 🌙";
+    msg.style.textAlign = "center";
+    msg.style.marginTop = "200px";
+    space.appendChild(msg);
+}
+
+
+/* ===============================
+   GENERATE BUBBLES
+================================ */
+users.forEach((user, index) => {
+
+    const bubble = document.createElement("div");
+    bubble.classList.add("bubble");
+
+    // Random horizontal position
+    bubble.style.left = Math.random() * 90 + "%";
+
+    // Random size variation
+    const size = 130 + Math.random() * 40;
+    bubble.style.width = size + "px";
+    bubble.style.height = size + "px";
+
+    // Random animation duration
+    bubble.style.animationDuration = (18 + Math.random() * 15) + "s";
+
+    // Random animation delay
+    bubble.style.animationDelay = Math.random() * 15 + "s";
+
+    // Different colors
+    const color = colors[index % colors.length];
+    bubble.style.background =
+        `radial-gradient(circle at 30% 30%, #ffffff44, ${color})`;
+    bubble.style.boxShadow = `0 0 60px ${color}`;
+
+    bubble.innerHTML = `
+        <div class="content">
+            <strong>${user.name}</strong><br>
+            <span>${user.mood}</span>
+        </div>
+    `;
+
+    // Click to chat
+    bubble.onclick = () => {
+        window.location.href =
+            "chat.html?name=" +
+            encodeURIComponent(user.name) +
+            "&mood=" +
+            encodeURIComponent(user.mood);
+    };
+
+    space.appendChild(bubble);
+});
+
+</script>
+
+</body>
+</html>

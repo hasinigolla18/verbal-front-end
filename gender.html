@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Select Gender</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS File -->
+    <link rel="stylesheet" href="gender.css">
+</head>
+
+<body>
+
+    <div class="card">
+        <h2>👋 Who Are You?</h2>
+
+        <button class="male-btn" onclick="goNext()">👦 Male</button>
+        <button class="female-btn" onclick="goNext()">👧 Female</button>
+        <button class="other-btn" onclick="goNext()">🌈 Other</button>
+    </div>
+
+    <script>
+        function goNext() {
+            window.location.href = "finding.html";
+        }
+    </script>
+
+</body>
+</html>

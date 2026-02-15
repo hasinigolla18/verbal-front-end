@@ -1,0 +1,40 @@
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(to top, #1c1c3c, #000);
+    font-family: Arial, sans-serif;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.redeem-box {
+    text-align: center;
+    padding: 40px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    border-radius: 25px;
+    width: 400px;
+}
+
+.reward-card {
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    border-radius: 20px;
+    margin: 20px 0;
+}
+
+button {
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    background: #6a00ff;
+    color: white;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #8a2be2;
+}

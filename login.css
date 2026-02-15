@@ -1,0 +1,149 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* CLEAR BACKGROUND (NO BLUR) */
+.background {
+  position: fixed;
+  width: 110%;
+  height: 110%;
+  background-image: url("https://images.unsplash.com/photo-1529156069898-49953e39b3ac");
+  background-size: cover;
+  background-position: center;
+  animation: moveBackground 20s ease-in-out infinite;
+  z-index: -1;
+}
+
+/* Background animation */
+@keyframes moveBackground {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(-30px); }
+  100% { transform: translateX(0); }
+}
+
+/* Login Card */
+.login-card {
+  width: 380px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 30px;
+  border-radius: 22px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+  animation: fadeIn 1.3s ease;
+}
+
+/* Fade in */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -65%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* Text */
+.title {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 700;
+  color: #ff4d6d;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 14px;
+  color: #444;
+  margin-bottom: 22px;
+}
+
+/* Inputs */
+.input-group {
+  margin-bottom: 18px;
+}
+
+label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+input:focus {
+  outline: none;
+  border-color: #ff4d6d;
+  box-shadow: 0 0 12px rgba(255, 77, 109, 0.4);
+}
+
+/* Button */
+button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #ff4d6d, #ff758f);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.4s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 25px rgba(255, 77, 109, 0.6);
+}
+
+/* Bottom text */
+.bottom-text {
+  text-align: center;
+  font-size: 13px;
+  margin-top: 16px;
+  color: #555;
+}
+.toggle {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin: 20px 0;
+  font-weight: 500;
+}
+
+.toggle span {
+  cursor: pointer;
+  opacity: 0.5;
+}
+
+.toggle .active {
+  opacity: 1;
+  border-bottom: 2px solid #ff7aa2;
+}
+
+.hidden {
+  display: none;
+}
+

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Redeem Rewards</title>
+<link rel="stylesheet" href="redeem.css">
+</head>
+<body>
+
+<div class="redeem-box">
+    <h1>🎁 Reward Center</h1>
+    <h3>Your Points: <span id="points"></span></h3>
+
+    <div class="reward-card">
+        <h2>Premium Access</h2>
+        <p>50% OFF Unlock</p>
+        <button onclick="redeem()">Redeem for 1000 Points</button>
+    </div>
+
+    <p id="message"></p>
+
+    <br>
+    <a href="users.html">⬅ Back to Space</a>
+</div>
+
+<script>
+let points = parseInt(localStorage.getItem("rewardPoints")) || 0;
+document.getElementById("points").innerText = points;
+
+function redeem() {
+    if(points >= 1000) {
+        points -= 1000;
+        localStorage.setItem("rewardPoints", points);
+        document.getElementById("message").innerText =
+            "🎉 Congratulations! Premium 50% OFF Unlocked!";
+        document.getElementById("points").innerText = points;
+    } else {
+        document.getElementById("message").innerText =
+            "❌ You need 1000 points to redeem.";
+    }
+}
+</script>
+
+</body>
+</html>
